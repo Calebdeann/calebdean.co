@@ -26,7 +26,12 @@
     :root {
       --bg: #ffffff;
       --text: #000000;
+      --red: #b73f2e;
       --serif: "Newsreader", Palatino, "Palatino Linotype", "Book Antiqua", Georgia, serif;
+      --name-size: clamp(1.7rem, 3vw, 2rem);
+      --header-pad: 1.75rem;
+      --header-h: calc(2 * var(--header-pad) + 1.1 * var(--name-size));
+      --panel-ratio: 1.97;
       -webkit-font-smoothing: antialiased;
       -moz-osx-font-smoothing: grayscale;
     }
@@ -40,36 +45,74 @@
     }
 
     body {
+      display: grid;
+      grid-template-rows: auto 1fr;
+      max-width: 80rem;
+      min-height: 100vh;
+      min-height: 100dvh;
+      margin-inline: auto;
+      padding-inline: clamp(1.25rem, 3.5vw, 2.5rem);
       font: 18px/1.5 var(--serif);
       font-optical-sizing: auto;
     }
 
-    main {
-      display: grid;
-      place-items: center;
-      min-height: 100vh;
-      min-height: 100dvh;
-      padding-block: max(1rem, env(safe-area-inset-top), env(safe-area-inset-bottom));
-      padding-inline: clamp(1.25rem, 5vw, 3rem);
-    }
-
-    .column {
-      width: min(100%, 32rem);
+    header {
+      padding-block: max(var(--header-pad), env(safe-area-inset-top)) var(--header-pad);
     }
 
     h1 {
       margin: 0;
-      font-size: clamp(1.7rem, 3vw, 2rem);
+      font-size: var(--name-size);
       font-weight: 400;
       letter-spacing: -0.02em;
       line-height: 1.1;
     }
+
+    /* The bottom padding matches the header, so the panel sits in the middle of the page. */
+    main {
+      display: grid;
+      place-items: center;
+      padding-bottom: max(var(--header-h), env(safe-area-inset-bottom));
+    }
+
+    /* The panel is the picture's own red, so the picture's background carries on past its edges. */
+    .panel {
+      display: grid;
+      place-items: center;
+      width: min(100%, calc((100vh - 2 * var(--header-h)) * var(--panel-ratio)));
+      width: min(100%, calc((100dvh - 2 * var(--header-h)) * var(--panel-ratio)));
+      min-width: min(100%, 16rem);
+      aspect-ratio: var(--panel-ratio);
+      border-radius: 8px;
+      background: var(--red);
+    }
+
+    .panel img {
+      display: block;
+      width: 36%;
+      height: auto;
+    }
+
+    @media (width < 700px) {
+      :root { --panel-ratio: 1; }
+      .panel img { width: 72%; }
+    }
   </style>
 </head>
 <body>
+  <header>
+    <h1>Caleb Dean</h1>
+  </header>
   <main>
-    <div class="column">
-      <h1>Caleb Dean</h1>
+    <div class="panel">
+      <img
+        src="/images/wolf-800.webp"
+        srcset="/images/wolf-480.webp 480w,
+                /images/wolf-800.webp 800w,
+                /images/wolf-1200.webp 1200w"
+        sizes="(width < 700px) 72vw, min(36vw, 28rem)"
+        alt="Illustration of a black wolf wearing a sheep's fleece tied on with red ribbon, on a red background"
+        width="1200" height="1200" fetchpriority="high" decoding="async">
     </div>
   </main>
 </body>
