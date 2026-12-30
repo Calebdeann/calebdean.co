@@ -6,8 +6,9 @@
   <meta name="theme-color" content="#ffffff">
   <meta name="color-scheme" content="light">
   <meta name="author" content="Caleb Dean">
-  <meta name="description" content="Caleb Dean">
+  <meta name="description" content="Caleb Dean is an app founder. He built Runify, took it from zero to an exit in 26 days, and is now moving from tech into financial advice.">
   <meta property="og:title" content="Caleb Dean">
+  <meta property="og:description" content="App founder. Built Runify and took it from zero to an exit in 26 days. Now moving from tech into financial advice.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://calebdean.co/">
   <link rel="canonical" href="https://calebdean.co/">
@@ -28,94 +29,503 @@
     :root {
       --bg: #ffffff;
       --text: #000000;
+      --dim: rgba(0, 0, 0, 0.52);
+      --line: rgba(0, 0, 0, 0.1);
       --red: #b73f2e;
       --serif: "Newsreader", Palatino, "Palatino Linotype", "Book Antiqua", Georgia, serif;
-      --name-size: clamp(1.7rem, 3vw, 2rem);
-      --header-pad: 1.75rem;
-      --header-h: calc(2 * var(--header-pad) + 1.1 * var(--name-size));
-      --panel-ratio: 1.97;
+      --mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
+      --sm: 8px;
+      --base: 20px;
+      --lg: 40px;
+      --xxl: 80px;
+      --radius: 8px;
+      --header-pad: 28px;
+      --header-h: calc(2 * var(--header-pad) + 17px);
+      --ease: cubic-bezier(0.22, 1, 0.36, 1);
       -webkit-font-smoothing: antialiased;
       -moz-osx-font-smoothing: grayscale;
+      scroll-padding-top: var(--header-h);
     }
 
     * { box-sizing: border-box; }
 
-    html, body {
-      margin: 0;
-      background: var(--bg);
-      color: var(--text);
-    }
+    html { background: var(--bg); }
 
     body {
-      display: grid;
-      grid-template-rows: auto 1fr;
-      max-width: 80rem;
-      min-height: 100vh;
-      min-height: 100dvh;
-      margin-inline: auto;
-      padding-inline: clamp(1.25rem, 3.5vw, 2.5rem);
+      max-width: 1280px;
+      margin: 0 auto;
+      padding-inline: var(--lg);
+      background: var(--bg);
+      color: var(--text);
       font: 18px/1.5 var(--serif);
       font-optical-sizing: auto;
     }
 
-    header {
-      padding-block: max(var(--header-pad), env(safe-area-inset-top)) var(--header-pad);
+    h1, h2, h3, p, ul, figure { margin: 0; }
+    ul { padding: 0; list-style: none; }
+    img { display: block; max-width: 100%; }
+
+    a {
+      color: inherit;
+      text-decoration-color: var(--dim);
+      text-decoration-thickness: 1px;
+      text-underline-offset: 0.14em;
     }
 
-    h1 {
-      margin: 0;
-      font-size: var(--name-size);
-      font-weight: 400;
-      letter-spacing: -0.02em;
-      line-height: 1.1;
+    a:focus-visible {
+      outline: 2px solid var(--red);
+      outline-offset: 3px;
+      border-radius: 2px;
     }
 
-    /* The bottom padding matches the header, so the panel sits in the middle of the page. */
-    main {
+    /* Small capital labels */
+    .label,
+    .site-header,
+    .links,
+    .site-footer {
+      font: 500 13px/1.3 var(--mono);
+      letter-spacing: 0.07em;
+      text-transform: uppercase;
+    }
+
+    .dim { color: var(--dim); }
+
+    /* Header */
+    .site-header {
+      position: sticky;
+      z-index: 2;
+      top: 0;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: var(--sm) var(--base);
+      padding-block: var(--header-pad);
+      background: var(--bg);
+    }
+
+    .site-header::before {
+      position: absolute;
+      z-index: -1;
+      inset: 0 -100vw;
+      background: var(--bg);
+      content: "";
+    }
+
+    .site-header h1 { font: inherit; }
+    .site-header a { text-decoration: none; }
+    .site-header a:hover { text-decoration: underline; }
+
+    .site-header nav,
+    .links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--sm) var(--base);
+    }
+
+    /* Introduction */
+    .intro {
       display: grid;
-      place-items: center;
-      padding-bottom: max(var(--header-h), env(safe-area-inset-bottom));
+      justify-items: center;
+      gap: var(--base);
+      max-width: 560px;
+      margin-inline: auto;
+      padding-block: clamp(64px, 9vw, 116px) clamp(72px, 10.5vw, 136px);
+      text-align: center;
+      text-wrap: pretty;
     }
+
+    .intro svg { display: block; }
 
     /* The panel is the picture's own red, so the picture's background carries on past its edges. */
     .panel {
       display: grid;
       place-items: center;
-      width: min(100%, calc((100vh - 2 * var(--header-h)) * var(--panel-ratio)));
-      width: min(100%, calc((100dvh - 2 * var(--header-h)) * var(--panel-ratio)));
-      min-width: min(100%, 16rem);
-      aspect-ratio: var(--panel-ratio);
-      border-radius: 8px;
+      aspect-ratio: 1.97;
+      border-radius: var(--radius);
       background: var(--red);
     }
 
     .panel img {
-      display: block;
-      width: 36%;
+      width: 34%;
       height: auto;
     }
 
+    /* Sections */
+    .section {
+      margin-top: var(--xxl);
+      padding-top: var(--base);
+      border-top: 1px solid var(--line);
+    }
+
+    .section-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: var(--sm) var(--base);
+      margin-bottom: var(--xxl);
+    }
+
+    .section-head h2 {
+      font-size: 40px;
+      font-weight: 400;
+      letter-spacing: -0.02em;
+      line-height: 1.1;
+    }
+
+    #products { margin-top: calc(2 * var(--xxl)); }
+    #products .section-head,
+    #info .section-head { margin-bottom: var(--lg); }
+
+    .grid,
+    .feature {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: var(--lg);
+    }
+
+    .feature + .grid { margin-top: var(--lg); }
+
+    /* Plates: the coloured picture panels */
+    .plate {
+      overflow: hidden;
+      aspect-ratio: 3 / 2;
+      border-radius: var(--radius);
+      background: #efe9df;
+    }
+
+    .plate img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .card .plate { margin-bottom: calc(2 * var(--sm)); }
+    .card .label { margin-bottom: calc(var(--sm) / 2); }
+
+    .card h3 {
+      font-size: 18px;
+      font-weight: 400;
+      line-height: 1.3;
+      text-wrap: balance;
+    }
+
+    .card a {
+      display: block;
+      text-decoration: none;
+    }
+
+    /* Feature: a large plate with words beside it */
+    .feature { align-items: center; }
+    .feature .plate { grid-column: span 2; }
+
+    .feature h3,
+    .feature .kind {
+      font-size: 24px;
+      font-weight: 400;
+      line-height: 1.25;
+    }
+
+    .feature p:not(.kind) { margin-top: var(--base); }
+    .feature .links { margin-top: calc(2 * var(--sm)); }
+
+    /* Info */
+    .info {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--lg);
+      align-items: start;
+    }
+
+    .info .plate {
+      position: sticky;
+      top: calc(var(--header-h) + var(--base));
+      justify-self: end;
+      width: min(100%, calc(100vh - var(--header-h) - var(--base) - var(--lg)));
+      aspect-ratio: 1;
+      background: #6b100b;
+    }
+
+    .info-copy {
+      display: grid;
+      gap: var(--xxl);
+      min-width: 0;
+    }
+
+    .info-copy h3 { margin-bottom: var(--base); }
+
+    .info-copy p {
+      max-width: 30em;
+      text-wrap: pretty;
+    }
+
+    .info-copy p + p,
+    .info-copy p + .links { margin-top: var(--base); }
+
+    .rows li {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      gap: var(--base);
+      align-items: baseline;
+      padding-block: var(--sm);
+      border-top: 1px solid var(--line);
+    }
+
+    .rows li:last-child { border-bottom: 1px solid var(--line); }
+
+    /* Footer */
+    .site-footer {
+      display: flex;
+      justify-content: space-between;
+      gap: var(--base);
+      margin-top: calc(var(--xxl) + var(--lg));
+      padding-block: var(--base) var(--lg);
+      border-top: 1px solid var(--line);
+      color: var(--dim);
+    }
+
+    .site-footer a { text-decoration: none; }
+    .site-footer a:hover { text-decoration: underline; }
+
+    /* Movement, only for people who have not asked for less of it */
+    @media (prefers-reduced-motion: no-preference) {
+      html { scroll-behavior: smooth; }
+
+      .intro { animation: rise 1.4s var(--ease) 120ms backwards; }
+      .panel { animation: rise 1.4s var(--ease) 200ms backwards, grow 1.4s var(--ease) 200ms backwards; }
+      .panel img { animation: rise 1.4s var(--ease) 400ms backwards; }
+
+      @keyframes rise {
+        from { opacity: 0; translate: 0 36px; }
+      }
+
+      @keyframes grow {
+        from { scale: 0.86; }
+      }
+    }
+
+    @media (hover: hover) and (prefers-reduced-motion: no-preference) {
+      .card a .plate { transition: scale 200ms ease-out; }
+      .card a:hover .plate { scale: 1.025; }
+    }
+
+    @media (max-width: 860px) {
+      body { padding-inline: var(--base); }
+
+      .section-head { margin-bottom: var(--lg); }
+      .section-head h2 { font-size: 32px; }
+      #products { margin-top: var(--xxl); }
+
+      .grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: var(--lg) var(--base);
+      }
+
+      .feature,
+      .info {
+        grid-template-columns: minmax(0, 1fr);
+        gap: var(--base);
+      }
+
+      .feature .plate { grid-column: auto; }
+
+      .info .plate {
+        position: static;
+        width: 100%;
+      }
+
+      .info-copy {
+        gap: calc(var(--lg) + var(--base));
+        margin-top: var(--base);
+      }
+    }
+
     @media (width < 700px) {
-      :root { --panel-ratio: 1; }
-      .panel img { width: 72%; }
+      .panel { aspect-ratio: 1; }
+      .panel img { width: 70%; }
+    }
+
+    @media (max-width: 480px) {
+      :root { --header-pad: 20px; }
+      .site-header nav { column-gap: calc(1.5 * var(--sm)); }
     }
   </style>
 </head>
 <body>
-  <header>
-    <h1>Caleb Dean</h1>
+  <header class="site-header">
+    <h1><a href="/">Caleb Dean</a></h1>
+    <nav aria-label="Main navigation">
+      <a href="#writing">Writing</a>
+      <a href="#products">Products</a>
+      <a href="#info">Info</a>
+    </nav>
   </header>
+
   <main>
+    <section class="intro" aria-label="Introduction">
+      <svg width="30" height="24" viewBox="0 0 30 24" fill="none" stroke="#000" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M15 9.5C11.5 4.5 5.5 2.5 3 5.5s1.5 8 12 4z"/>
+        <path d="M15 9.5c3.5-5 9.5-7 12-4s-1.5 8-12 4z"/>
+        <path d="M14.5 10.5C13 15 11.5 18.5 8 22"/>
+        <path d="M15.5 10.5c1.8 3.800 2.2 8 6 10.500"/>
+      </svg>
+      <p>Caleb Dean is an app founder. He built Runify, a running app with a ranked system, and took it from zero to an exit in 26 days. He is now moving from tech into financial advice.</p>
+      <ul class="links">
+        <li><a href="mailto:contact@calebdean.co">Email</a></li>
+        <li><a href="https://x.com/CalebDeannn" rel="noopener">X</a></li>
+        <li><a href="https://www.linkedin.com/in/caleb-dean-8ba38a225/" rel="noopener">LinkedIn</a></li>
+      </ul>
+    </section>
+
     <div class="panel">
       <img
         src="/images/wolf-800.webp"
         srcset="/images/wolf-480.webp 480w,
                 /images/wolf-800.webp 800w,
                 /images/wolf-1200.webp 1200w"
-        sizes="(width < 700px) 72vw, min(36vw, 28rem)"
+        sizes="(width < 700px) 70vw, min(34vw, 26rem)"
         alt="Illustration of a black wolf wearing a sheep's fleece tied on with red ribbon, on a red background"
         width="1200" height="1200" fetchpriority="high" decoding="async">
     </div>
+
+    <section id="writing" class="section" aria-labelledby="writing-title">
+      <div class="section-head">
+        <h2 id="writing-title">Writing</h2>
+        <p class="label dim">Essays on the way</p>
+      </div>
+
+      <div class="grid">
+        <article class="card">
+          <figure class="plate"><img src="/art/fleece.svg" alt="" width="600" height="400" loading="lazy"></figure>
+          <p class="label dim">No. 01 · Soon</p>
+          <h3>Untitled (Fleece)</h3>
+        </article>
+        <article class="card">
+          <figure class="plate"><img src="/art/teeth.svg" alt="" width="600" height="400" loading="lazy"></figure>
+          <p class="label dim">No. 02 · Soon</p>
+          <h3>Untitled (Teeth)</h3>
+        </article>
+        <article class="card">
+          <figure class="plate"><img src="/art/ribbon.svg" alt="" width="600" height="400" loading="lazy"></figure>
+          <p class="label dim">No. 03 · Soon</p>
+          <h3>Untitled (Ribbon)</h3>
+        </article>
+        <article class="card">
+          <figure class="plate"><img src="/art/eye.svg" alt="" width="600" height="400" loading="lazy"></figure>
+          <p class="label dim">No. 04 · Soon</p>
+          <h3>Untitled (Eye)</h3>
+        </article>
+        <article class="card">
+          <figure class="plate"><img src="/art/ears.svg" alt="" width="600" height="400" loading="lazy"></figure>
+          <p class="label dim">No. 05 · Soon</p>
+          <h3>Untitled (Ears)</h3>
+        </article>
+        <article class="card">
+          <figure class="plate"><img src="/art/moon.svg" alt="" width="600" height="400" loading="lazy"></figure>
+          <p class="label dim">No. 06 · Soon</p>
+          <h3>Untitled (Moon)</h3>
+        </article>
+      </div>
+    </section>
+
+    <section id="products" class="section" aria-labelledby="products-title">
+      <div class="section-head">
+        <h2 id="products-title">Products</h2>
+        <p class="label dim">One sold, more in the works</p>
+      </div>
+
+      <article class="feature">
+        <figure class="plate"><img src="/art/runify.svg" alt="" width="900" height="600" loading="lazy"></figure>
+        <div>
+          <p class="kind dim">App, acquired</p>
+          <h3>Runify</h3>
+          <p>A running app that borrowed its ranked system from games. Caleb found the demand first, with short videos and pre-orders, then built the product and took it from zero to an exit in 26 days.</p>
+          <ul class="links">
+            <li><a href="https://www.youtube.com/watch?v=yw5iIgO4PbY" rel="noopener">Hear the full story</a></li>
+          </ul>
+        </div>
+      </article>
+
+      <div class="grid">
+        <article class="card">
+          <a href="https://www.youtube.com/watch?v=yw5iIgO4PbY" rel="noopener">
+            <figure class="plate"><img src="/art/longform.svg" alt="" width="600" height="400" loading="lazy"></figure>
+            <p class="label dim">Long form · 100K+ views</p>
+            <h3>Superwall Podcast: I speedran an AI app from 0 to $100k exit in 26 days</h3>
+          </a>
+        </article>
+        <article class="card">
+          <a href="https://www.instagram.com/reels/DV1Wlz6Ev8X/" rel="noopener">
+            <figure class="plate"><img src="/art/shortform.svg" alt="" width="600" height="400" loading="lazy"></figure>
+            <p class="label dim">Short form · 500K+ views</p>
+            <h3>Buildercult: the app that sold in 26 days</h3>
+          </a>
+        </article>
+        <article class="card">
+          <figure class="plate"><img src="/art/next.svg" alt="" width="600" height="400" loading="lazy"></figure>
+          <p class="label dim">No. 02 · In the works</p>
+          <h3>Untitled (Next)</h3>
+        </article>
+      </div>
+    </section>
+
+    <section id="info" class="section" aria-labelledby="info-title">
+      <div class="section-head">
+        <h2 id="info-title">Info</h2>
+      </div>
+
+      <div class="info">
+        <figure class="plate"><img src="/art/portrait.svg" alt="" width="800" height="800" loading="lazy"></figure>
+
+        <div class="info-copy">
+          <section aria-labelledby="about-title">
+            <h3 id="about-title" class="label dim">About</h3>
+            <p>Caleb Dean is an app founder. He built Runify, a running app that gave runners a ranked system like the ones in games, and took it from zero to an exit in 26 days.</p>
+            <p>He found the demand before he built the product: short videos and pre-orders came first, the app came second. He has talked through the whole build, launch and sale on the Superwall podcast.</p>
+            <p>He is now moving from tech into financial advice. This site is a home for his products, his writing and his progression.</p>
+            <ul class="links">
+              <li><a href="mailto:contact@calebdean.co">Email</a></li>
+              <li><a href="https://x.com/CalebDeannn" rel="noopener">X</a></li>
+              <li><a href="https://www.linkedin.com/in/caleb-dean-8ba38a225/" rel="noopener">LinkedIn</a></li>
+            </ul>
+          </section>
+
+          <section aria-labelledby="featured-title">
+            <h3 id="featured-title" class="label dim">Featured</h3>
+            <ul class="rows">
+              <li>
+                <a href="https://www.youtube.com/watch?v=yw5iIgO4PbY" rel="noopener">Superwall Podcast</a>
+                <span class="label dim">100K+ views</span>
+              </li>
+              <li>
+                <a href="https://www.instagram.com/reels/DV1Wlz6Ev8X/" rel="noopener">Buildercult</a>
+                <span class="label dim">500K+ views</span>
+              </li>
+            </ul>
+          </section>
+
+          <section aria-labelledby="progression-title">
+            <h3 id="progression-title" class="label dim">Progression</h3>
+            <ul class="rows">
+              <li>
+                <span>Runify, built and sold</span>
+                <span class="label dim">Exit</span>
+              </li>
+              <li>
+                <span>From tech into financial advice</span>
+                <span class="label dim">Now</span>
+              </li>
+            </ul>
+          </section>
+        </div>
+      </div>
+    </section>
   </main>
+
+  <footer class="site-footer">
+    <p>© 2026 Caleb Dean</p>
+    <p><a href="#">Back to top</a></p>
+  </footer>
 </body>
 </html>
